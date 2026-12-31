@@ -48,7 +48,7 @@ const TextPreview = ({ file }) => {
   return (
     <div>
       <PreviewContainer>
-        <pre className="overflow-x-scroll p-0 text-sm md:p-3">{content}</pre>
+        <pre className="overflow-x-auto whitespace-pre-wrap break-words p-0 font-sans text-sm md:p-3">{content}</pre>
       </PreviewContainer>
       <DownloadBtnContainer>
         <DownloadButtonGroup />

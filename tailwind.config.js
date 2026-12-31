@@ -24,8 +24,9 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: [`"${siteConfig.googleFontSans}"`, '"Noto Sans SC"', ...defaultTheme.fontFamily.sans],
-        mono: [`"${siteConfig.googleFontMono}"`, ...defaultTheme.fontFamily.mono]
+        // siteConfig.googleFontSans / googleFontMono may already be full CSS font stacks.
+        sans: [siteConfig.googleFontSans, ...defaultTheme.fontFamily.sans],
+        mono: [siteConfig.googleFontMono, ...defaultTheme.fontFamily.mono],
       },
       colors: {
         gray: {
