@@ -7,14 +7,14 @@ module.exports = {
   // 请确保它与登录 Microsoft 账户所用的电子邮件地址完全一致。
   // 如果你担心邮箱地址被公开暴露，
   // 也可以将其放入 Worker 的环境变量中。
-  userPrincipalName: process.env.USER_PRINCIPLE_NAME || 'me@lyc8503.net',
+  userPrincipalName: process.env.USER_PRINCIPLE_NAME || 'byx2020@outlook.es',
 
   // [可选] 这是导航栏中标题左侧的网站图标。该文件应放在 GitHub 项目的 /public 目录下
   // （不是你的 OneDrive 文件夹！），并在这里使用相对于 /public 的路径引用。
   icon: '/icons/128.png',
 
   // 网站名称，与图标一同显示（默认使用中文占位值，部署时请改成你的站点名称）。
-  title: '我的 OneDrive',
+  title: '边缘星的 OneDrive',
 
   // 要通过 onedrive-cf-index-ng 公开分享的文件夹。如果想分享根文件夹，请使用 '/'。
   baseDirectory: process.env.BASE_DIRECTORY || '/',
@@ -39,10 +39,10 @@ module.exports = {
 
   // [可选] 在这里指定受密码保护的文件夹。该数组中的路径指向所有
   // 已放置 .password 文件的目录。详情请查阅文档。
-  protectedRoutes: ['/Private', '/Demo/😎Another Private Folder Password 123'],
+  protectedRoutes: [],
 
   // [可选] 如果想从导航栏中移除这个邮箱地址，请将其设为 ""。
-  email: 'mailto:me@lyc8503.net',
+  email: 'mailto:byx2020@outlook.es',
 
   // [可选] 该数组由名称和链接组成，用于设置你的社交账号及其他链接。
   // 在最新版本中，已支持 Font Awesome 中的所有品牌图标，渲染的图标会根据
@@ -50,7 +50,7 @@ module.exports = {
   links: [
     {
       name: 'GitHub',
-      link: 'https://github.com/lyc8503',
+      link: 'https://github.com/byx2020',
     },
   ],
 
@@ -63,7 +63,7 @@ module.exports = {
   // 注意：这会绕过针对特定文件类型的密码保护
   opds: {
     enabled: false,
-    title: '我的 OneDrive',
+    title: '边缘星的 OneDrive',
     description: '由 onedrive-cf-index-ng 驱动的 OPDS 目录。',
     fileExtensions: ['.epub', '.pdf', '.mobi', '.azw3', '.azw', '.cbz', '.cbr'],
   },

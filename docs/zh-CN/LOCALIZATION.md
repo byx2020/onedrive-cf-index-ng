@@ -39,8 +39,9 @@ pnpm exec tsc --noEmit
 
 `config/site.config.js` 中的展示值属于部署配置，不放进 `t()` 词典：
 
-- 已改为中文默认值的项：`title`（`我的 OneDrive`）、`footer`、`opds.title`、`opds.description`。
-- **仍是上游示例值、部署前应替换为你的信息**：`userPrincipalName`、`email`、`links`、`icon`、`protectedRoutes`、`baseDirectory`，以及通过环境变量注入的 `USER_PRINCIPLE_NAME`、`OAUTH_CLIENT_ID`、`OAUTH_CLIENT_SECRET`。
+- 已改为中文展示值的项：`title`（`边缘星的 OneDrive`）、`footer`、`opds.title`、`opds.description`。
+- 已填入本站信息的项：`userPrincipalName`（`byx2020@outlook.es`）、`email`、`links`（GitHub `byx2020`）、`protectedRoutes`（空数组）、`baseDirectory`（`/`）；`icon` 仍为上游默认图标。
+- 仍可通过环境变量覆盖：`USER_PRINCIPLE_NAME`、`OAUTH_CLIENT_ID`、`OAUTH_CLIENT_SECRET`。
 - 如果不需要 OPDS，保持 `opds.enabled: false`；开启前请阅读注释中的密码保护绕过警告。
 - 页面元数据：`src/pages/_document.tsx` 已设置 `<Html lang="zh-CN">`，meta description 来自 `t('meta.description')`。
 
