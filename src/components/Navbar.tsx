@@ -123,7 +123,7 @@ const Navbar = () => {
               aria-label={siteConfig.mainSite.name}
               className="flex items-center space-x-2 hover:opacity-80 dark:text-white"
             >
-              <img src={siteConfig.mainSite.icon} alt="" className="h-8 w-8 shrink-0" />
+              <img src={siteConfig.mainSite.icon} alt="" className="h-[25px] w-[25px] shrink-0" />
               <span className="hidden text-sm font-medium md:inline-block">{siteConfig.mainSite.name}</span>
             </a>
           )}
