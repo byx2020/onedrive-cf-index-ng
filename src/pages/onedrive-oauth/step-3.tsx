@@ -181,8 +181,6 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
 export async function getServerSideProps({ query }) {
   const { authCode } = query
 
-  console.log(authCode)
-
   // Return if no auth code is present
   if (!authCode) {
     return {
@@ -200,7 +198,7 @@ export async function getServerSideProps({ query }) {
     return {
       props: {
         error: t('oauth.tokenRequestFailed'),
-        description: [e?.message, e?.stack].filter(Boolean).join('\n') || String(e),
+        description: e?.message || String(e),
       },
     }
   }
