@@ -1,52 +1,52 @@
 /**
- * This file contains the configuration used for customising the website, such as the folder to share,
- * the title, used Google fonts, site icons, contact info, etc.
+ * 本文件包含用于自定义网站的配置，例如要分享的文件夹、
+ * 网站标题、使用的 Google Fonts、站点图标、联系方式等。
  */
 module.exports = {
-  // This is what we use to identify who you are when you are initialising the website for the first time.
-  // Make sure this is exactly the same as the email address you use to sign into your Microsoft account.
-  // You can also put this in your worker's environment variable if you worry about
-  // your email being exposed in public.
+  // 首次初始化网站时，我们用它来确认你的身份。
+  // 请确保它与登录 Microsoft 账户所用的电子邮件地址完全一致。
+  // 如果你担心邮箱地址被公开暴露，
+  // 也可以将其放入 Worker 的环境变量中。
   userPrincipalName: process.env.USER_PRINCIPLE_NAME || 'me@lyc8503.net',
 
-  // [OPTIONAL] This is the website icon to the left of the title inside the navigation bar. It should be placed under the
-  // /public directory of your GitHub project (not your OneDrive folder!), and referenced here by its relative path to /public.
+  // [可选] 这是导航栏中标题左侧的网站图标。该文件应放在 GitHub 项目的 /public 目录下
+  // （不是你的 OneDrive 文件夹！），并在这里使用相对于 /public 的路径引用。
   icon: '/icons/128.png',
 
-  // The name of your website. Present alongside your icon.
+  // 网站名称，与图标一同显示。
   title: "lyc8503's OneDrive",
 
-  // The folder that you are to share publicly with onedrive-cf-index-ng. Use '/' if you want to share your root folder.
+  // 要通过 onedrive-cf-index-ng 公开分享的文件夹。如果想分享根文件夹，请使用 '/'。
   baseDirectory: process.env.BASE_DIRECTORY || '/',
 
-  // [OPTIONAL] This represents the maximum number of items that one directory lists, pagination supported.
-  // Do note that this is limited up to 200 items by the upstream OneDrive API.
+  // [可选] 单个目录一次列出的最大条目数，支持分页。
+  // 请注意，上游 OneDrive API 对此的限制为最多 200 条。
   maxItems: 100,
 
-  // [OPTIONAL] We use Google Fonts natively for font customisations.
-  // You can check and generate the required links and names at https://fonts.google.com.
-  // googleFontSans - the sans serif font used in onedrive-cf-index-ng.
+  // [可选] 我们直接使用 Google Fonts 来实现字体自定义。
+  // 你可以在 https://fonts.google.com 查看并生成所需的链接和字体名称。
+  // googleFontSans - onedrive-cf-index-ng 使用的无衬线字体。
   googleFontSans: 'Inter',
-  // googleFontMono - the monospace font used in onedrive-cf-index-ng.
+  // googleFontMono - onedrive-cf-index-ng 使用的等宽字体。
   googleFontMono: 'Fira Mono',
-  // googleFontLinks -  an array of links for referencing the google font assets.
+  // googleFontLinks - 引用 Google Fonts 字体资源的链接数组。
   googleFontLinks: ['https://fonts.googleapis.com/css2?family=Fira+Mono&family=Inter:wght@400;500;700&display=swap'],
 
-  // [OPTIONAL] The footer component of your website. You can write HTML here, but you need to escape double
-  // quotes - changing " to \". You can write anything here, and if you like badges, generate some with https://shields.io
+  // [可选] 网站的页脚组件。你可以在这里编写 HTML，但需要转义双引号
+  // —— 即把 " 写成 \"。你可以在这里填写任意内容；如果喜欢徽章，可以用 https://shields.io 生成。
   footer:
     'Powered by <a href="https://github.com/lyc8503/onedrive-cf-index-ng" target="_blank" rel="noopener noreferrer">onedrive-cf-index-ng</a>. Made with ❤ by lyc8503.',
 
-  // [OPTIONAL] This is where you specify the folders that are password protected. It is an array of paths pointing to all
-  // the directories in which you have .password set. Check the documentation for details.
+  // [可选] 在这里指定受密码保护的文件夹。该数组中的路径指向所有
+  // 已放置 .password 文件的目录。详情请查阅文档。
   protectedRoutes: ['/Private', '/Demo/😎Another Private Folder Password 123'],
 
-  // [OPTIONAL] Use "" here if you want to remove this email address from the nav bar.
+  // [可选] 如果想从导航栏中移除这个邮箱地址，请将其设为 ""。
   email: 'mailto:me@lyc8503.net',
 
-  // [OPTIONAL] This is an array of names and links for setting your social information and links.
-  // In the latest update, all brand icons inside font awesome is supported and the icon to render is based on the name
-  // you provide. See the documentation for details.
+  // [可选] 该数组由名称和链接组成，用于设置你的社交账号及其他链接。
+  // 在最新版本中，已支持 Font Awesome 中的所有品牌图标，渲染的图标会根据
+  // 你提供的 name 决定。详情请查阅文档。
   links: [
     {
       name: 'GitHub',
@@ -54,13 +54,13 @@ module.exports = {
     },
   ],
 
-  // This is a day.js-style datetime format string to format datetimes in the app. Ref to
-  // https://day.js.org/docs/en/display/format for detailed specification. The default value is ISO 8601 full datetime
-  // without timezone and replacing T with space.
+  // 用于格式化应用中日期时间的 day.js 风格格式字符串。详细规范请参考
+  // https://day.js.org/docs/en/display/format。默认值为不带时区的 ISO 8601 完整日期时间，
+  // 并将其中的 T 替换为空格。
   datetimeFormat: 'YYYY-MM-DD HH:mm:ss',
 
-  // [OPTIONAL] OPDS catalog support for ebook readers.
-  // Note: This BYPASSES password protection for specific file types
+  // [可选] 面向电子书阅读器的 OPDS 目录支持。
+  // 注意：这会绕过针对特定文件类型的密码保护
   opds: {
     enabled: false,
     title: "lyc8503's OneDrive",

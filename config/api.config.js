@@ -1,34 +1,34 @@
 /**
- * This file contains the configuration for the API endpoints and tokens we use.
+ * 本文件包含我们使用的 API 端点与令牌配置。
  *
- * - If you are a OneDrive International user, you would not have to change anything here.
- * - If you are not the admin of your OneDrive for Business account, you may need to define your own clientId/clientSecret,
- *   check documentation for more details.
- * - If you are using a E5 Subscription OneDrive for Business account, the direct links of your files are not the same here.
- *   In which case you would need to change directLinkRegex.
+ * - 如果你是 OneDrive 国际版用户，无需修改这里的任何内容。
+ * - 如果你不是 OneDrive for Business 账户的管理员，可能需要自行定义 clientId/clientSecret，
+ *   详情请查阅文档。
+ * - 如果你使用的是 E5 订阅的 OneDrive for Business 账户，文件的直链与这里默认的并不相同。
+ *   这种情况下，你需要修改 directLinkRegex。
  */
 module.exports = {
-  // The clientId and clientSecret are used to authenticate the user with Microsoft Graph API using OAuth. You would
-  // not need to change anything here if you can authenticate with your personal Microsoft account with OneDrive International.
+  // clientId 和 clientSecret 用于通过 OAuth 对 Microsoft Graph API 进行用户认证。如果你能使用
+  // 个人 Microsoft 账户（OneDrive 国际版）完成认证，则无需修改这里的任何内容。
   clientId: process.env.OAUTH_CLIENT_ID || 'f23f9918-14a5-46f1-9f74-13e57273b8f3',
   obfuscatedClientSecret: process.env.OAUTH_CLIENT_SECRET || 'U2FsdGVkX1/hHUr0qvtP2dAJuY9MqdXfryBEQW3FkN4AI6MGmoxTOxEANDejnriD/4nJXcg4Lv4sSXI0O5Lf4w==',
 
-  // The redirectUri is the URL that the user will be redirected to after they have authenticated with Microsoft Graph API.
-  // Likewise, you would not need to change redirectUri if you are using your personal Microsoft account with OneDrive International.
+  // redirectUri 是用户完成 Microsoft Graph API 认证后被重定向到的 URL。
+  // 同样，如果你使用的是个人 Microsoft 账户（OneDrive 国际版），则无需修改 redirectUri。
   redirectUri: 'http://localhost',
 
-  // These are the URLs of the OneDrive API endpoints. You would not need to change anything here if you are using OneDrive International
-  // or E5 Subscription OneDrive for Business. You may need to change these if you are using OneDrive 世纪互联.
+  // 以下是 OneDrive API 端点的 URL。使用 OneDrive 国际版或 E5 订阅的 OneDrive for Business 时，
+  // 无需修改这里的任何内容；如果你使用的是 OneDrive 世纪互联，则可能需要修改这些地址。
   authApi: 'https://login.microsoftonline.com/common/oauth2/v2.0/token',
   driveApi: 'https://graph.microsoft.com/v1.0/me/drive',
 
-  // The scope we require are listed here, in most cases you would not need to change this as well.
+  // 这里列出了我们所需的 scope（权限范围）；大多数情况下，你也无需修改此项。
   scope: 'user.read files.read.all offline_access',
 
-  // Cache-Control header, check Vercel documentation for more details. The default settings imply:
-  // - max-age=0: no cache for your browser
-  // - s-maxage=0: cache is fresh for 60 seconds on the edge, after which it becomes stale
-  // - stale-while-revalidate: allow serving stale content while revalidating on the edge
+  // Cache-Control 响应头，详情请查阅 Vercel 文档。默认设置表示：
+  // - max-age=0：浏览器不使用缓存
+  // - s-maxage=0：缓存会在边缘节点保持新鲜 60 秒，之后变为陈旧（译注：原文写作 0，下方实际配置值为 60）
+  // - stale-while-revalidate：允许在边缘节点重新验证缓存的同时继续提供陈旧内容
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control
   cacheControlHeader: 'max-age=0, s-maxage=60, stale-while-revalidate',
 }
