@@ -14,10 +14,10 @@ module.exports = {
   icon: '/icons/128.png',
 
   // 网站名称，与图标一同显示（默认使用中文占位值，部署时请改成你的站点名称）。
-  title: '边缘星的 OneDrive',
+  title: '边缘星2020的OneDrive',
 
   // 要通过 onedrive-cf-index-ng 公开分享的文件夹。如果想分享根文件夹，请使用 '/'。
-  baseDirectory: process.env.BASE_DIRECTORY || '/',
+  baseDirectory: process.env.BASE_DIRECTORY || '/分享',
 
   // [可选] 单个目录一次列出的最大条目数，支持分页。
   // 请注意，上游 OneDrive API 对此的限制为最多 200 条。
@@ -25,17 +25,18 @@ module.exports = {
 
   // [可选] 我们直接使用 Google Fonts 来实现字体自定义。
   // 你可以在 https://fonts.google.com 查看并生成所需的链接和字体名称。
-  // googleFontSans - onedrive-cf-index-ng 使用的无衬线字体。
-  googleFontSans: 'Inter',
-  // googleFontMono - onedrive-cf-index-ng 使用的等宽字体。
-  googleFontMono: 'Fira Mono',
-  // googleFontLinks - 引用 Google Fonts 字体资源的链接数组。
-  googleFontLinks: ['https://fonts.googleapis.com/css2?family=Fira+Mono&family=Inter:wght@400;500;700&display=swap'],
+  // 使用访客系统的本地字体，不请求 Google Fonts
+  googleFontSans:
+    'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
+  googleFontMono:
+    'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace',
+  googleFontLinks: [],
+
 
   // [可选] 网站的页脚组件。你可以在这里编写 HTML，但需要转义双引号
   // —— 即把 " 写成 \"。你可以在这里填写任意内容；如果喜欢徽章，可以用 https://shields.io 生成。
   footer:
-    '基于 <a href="https://github.com/lyc8503/onedrive-cf-index-ng" target="_blank" rel="noopener noreferrer">onedrive-cf-index-ng</a> 构建，由 lyc8503 用 ❤ 制作。',
+    '基于 <a href="https://github.com/lyc8503/onedrive-cf-index-ng" target="_blank" rel="noopener noreferrer">onedrive-cf-index-ng</a> 构建',
 
   // [可选] 在这里指定受密码保护的文件夹。该数组中的路径指向所有
   // 已放置 .password 文件的目录。详情请查阅文档。
@@ -63,8 +64,8 @@ module.exports = {
   // 注意：这会绕过针对特定文件类型的密码保护
   opds: {
     enabled: false,
-    title: '边缘星的 OneDrive',
-    description: '由 onedrive-cf-index-ng 驱动的 OPDS 目录。',
+    title: '边缘星2020的OneDrive',
+    description: '由onedrive-cf-index-ng驱动的OPDS目录。',
     fileExtensions: ['.epub', '.pdf', '.mobi', '.azw3', '.azw', '.cbz', '.cbr'],
   },
 }
