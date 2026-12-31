@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { getStoredToken } from './protectedRouteHandler'
+import { t } from '../i18n'
 
 /**
  * Custom hook for axios to fetch raw file content on component mount
@@ -24,7 +25,7 @@ export default function useFileContent(
       // Axios defaults response parsing to JSON, which causes issues when parsing JSON files.
       .get(url, { responseType: 'blob' })
       .then(async res => setResponse(await res.data.text()))
-      .catch(e => setError(e.message))
+      .catch(e => setError(t('preview.loadFailed', { message: e?.message ?? '' })))
       .finally(() => setValidating(false))
   }, [fetchUrl, path])
   return { response, error, validating }

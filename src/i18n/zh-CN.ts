@@ -89,6 +89,7 @@ export const zhCN = {
   'preview.unavailable': '不可用',
   'preview.loadingFile': '正在加载文件内容……',
   'preview.fileEmpty': '文件为空。',
+  'preview.loadFailed': '文件内容加载失败：{message}',
   'preview.loadingVideoPlayer': '正在加载视频播放器……',
   'preview.loadingFlv': '正在加载 FLV 扩展……',
   'preview.loadingEpub': '正在加载 EPUB……',
