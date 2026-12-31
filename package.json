@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --no-inline-config",
-    "format": "prettier 'src/**/*.{js,ts,jsx,tsx}' --write"
+    "format": "prettier 'src/**/*.{js,ts,jsx,tsx}' --write",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@cloudflare/workers-types": "^4.20260317.1",
