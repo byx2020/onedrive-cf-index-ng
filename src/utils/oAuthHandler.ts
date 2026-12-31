@@ -75,6 +75,11 @@ export async function requestTokenWithAuthCode(
       return { expiryTime: expires_in, accessToken: access_token, refreshToken: refresh_token }
     })
     .catch(err => {
+      // Network or runtime errors may not include an HTTP response; surface the real cause
+      if (!err?.response?.data) {
+        const cause = err?.cause?.message ? `${err.message} (${err.cause.message})` : String(err?.message || err)
+        return { error: 'token_request_failed', errorDescription: cause, errorUri: '' }
+      }
       const { error, error_description, error_uri } = err.response.data
       return { error, errorDescription: error_description, errorUri: error_uri }
     })
