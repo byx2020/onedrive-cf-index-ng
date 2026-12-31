@@ -43,9 +43,9 @@ module.exports = {
   protectedRoutes: [],
 
   // [可选] 如果想从导航栏中移除这个邮箱地址，请将其设为 ""。
-  email: 'mailto:byx2020@outlook.es',
+  email: '',
 
-  // [可选] 导航栏左侧的主站入口；设为 null 可隐藏。
+  // [可选] 导航栏最右侧的主站入口；设为 null 可隐藏。
   // icon 使用 /public 下的本地路径（当前图标取自 https://www.byx2020.com/favicon/icon-small.svg，
   // 已保存为 /icons/byx2020.svg）。
   mainSite: {
@@ -57,12 +57,7 @@ module.exports = {
   // [可选] 该数组由名称和链接组成，用于设置你的社交账号及其他链接。
   // 在最新版本中，已支持 Font Awesome 中的所有品牌图标，渲染的图标会根据
   // 你提供的 name 决定。详情请查阅文档。
-  links: [
-    {
-      name: 'GitHub',
-      link: 'https://github.com/byx2020',
-    },
-  ],
+  links: [],
 
   // 用于格式化应用中日期时间的 day.js 风格格式字符串。详细规范请参考
   // https://day.js.org/docs/en/display/format。默认值为不带时区的 ISO 8601 完整日期时间，

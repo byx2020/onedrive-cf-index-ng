@@ -61,25 +61,10 @@ const Navbar = () => {
       <SearchModal searchOpen={searchOpen} setSearchOpen={setSearchOpen} />
 
       <div className="mx-auto flex w-full items-center justify-between space-x-4 px-4 py-1">
-        <div className="flex items-center space-x-4">
-          <Link href="/" passHref className="flex items-center space-x-2 py-2 hover:opacity-80 dark:text-white md:p-2">
-            <Image src={siteConfig.icon} alt={siteConfig.title} width="25" height="25" priority />
-            <span className="hidden font-bold sm:block">{siteConfig.title}</span>
-          </Link>
-
-          {siteConfig.mainSite && (
-            <a
-              href={siteConfig.mainSite.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={siteConfig.mainSite.name}
-              className="flex items-center space-x-2 hover:opacity-80 dark:text-white"
-            >
-              <img src={siteConfig.mainSite.icon} alt="" className="h-4 w-4" />
-              <span className="hidden text-sm font-medium md:inline-block">{siteConfig.mainSite.name}</span>
-            </a>
-          )}
-        </div>
+        <Link href="/" passHref className="flex items-center space-x-2 py-2 hover:opacity-80 dark:text-white md:p-2">
+          <Image src={siteConfig.icon} alt={siteConfig.title} width="25" height="25" priority />
+          <span className="hidden font-bold sm:block">{siteConfig.title}</span>
+        </Link>
 
         <div className="flex flex-1 items-center space-x-4 text-gray-700 md:flex-initial">
           <button
@@ -128,6 +113,19 @@ const Navbar = () => {
               <span className="hidden text-sm font-medium md:inline-block">{t('nav.logout')}</span>
               <FontAwesomeIcon icon="sign-out-alt" />
             </button>
+          )}
+
+          {siteConfig.mainSite && (
+            <a
+              href={siteConfig.mainSite.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={siteConfig.mainSite.name}
+              className="flex items-center space-x-2 hover:opacity-80 dark:text-white"
+            >
+              <img src={siteConfig.mainSite.icon} alt="" className="h-4 w-4" />
+              <span className="hidden text-sm font-medium md:inline-block">{siteConfig.mainSite.name}</span>
+            </a>
           )}
         </div>
       </div>
