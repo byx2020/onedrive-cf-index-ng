@@ -14,7 +14,7 @@ module.exports = {
   icon: '/icons/128.png',
 
   // 网站名称，与图标一同显示（默认使用中文占位值，部署时请改成你的站点名称）。
-  title: '边缘星2020的OneDrive',
+  title: 'OneDrive-byx2020',
 
   // 要通过 onedrive-cf-index-ng 公开分享的文件夹。如果想分享根文件夹，请使用 '/'。
   baseDirectory: process.env.BASE_DIRECTORY || '/分享',
@@ -64,7 +64,7 @@ module.exports = {
   // 注意：这会绕过针对特定文件类型的密码保护
   opds: {
     enabled: false,
-    title: '边缘星2020的OneDrive',
+    title: 'OneDrive-byx2020',
     description: '由onedrive-cf-index-ng驱动的OPDS目录。',
     fileExtensions: ['.epub', '.pdf', '.mobi', '.azw3', '.azw', '.cbz', '.cbr'],
   },
