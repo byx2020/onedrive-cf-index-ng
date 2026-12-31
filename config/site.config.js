@@ -49,7 +49,7 @@ module.exports = {
   // icon 使用 /public 下的本地路径（当前图标取自 https://www.byx2020.com/favicon/icon-small.svg，
   // 已保存为 /icons/byx2020.svg）。
   mainSite: {
-    name: '主站',
+    name: '边缘星云(主站)',
     link: 'https://www.byx2020.com/',
     icon: '/icons/byx2020.svg',
   },
