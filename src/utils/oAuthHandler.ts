@@ -33,13 +33,16 @@ export function generateAuthorisationUrl(): string {
 // The code returned from the Microsoft OAuth 2.0 authorization URL is a request URL with hostname
 // http://localhost and URL parameter code. This function extracts the code from the request URL
 export function extractAuthCodeFromRedirected(url: string): string {
+  // Edge/Chrome may upgrade the http://localhost redirect to https://localhost in the address bar
+  const normalised = url.replace(/^https:\/\/localhost(?=[/?#]|$)/, 'http://localhost')
+
   // Return empty string if the url is not the defined redirect uri
-  if (!url.startsWith(apiConfig.redirectUri)) {
+  if (!normalised.startsWith(apiConfig.redirectUri)) {
     return ''
   }
 
   // New URL search parameter
-  const params = new URLSearchParams(url.split('?')[1])
+  const params = new URLSearchParams(normalised.split('?')[1])
   return params.get('code') ?? ''
 }
 
