@@ -13,8 +13,8 @@ module.exports = {
   // （不是你的 OneDrive 文件夹！），并在这里使用相对于 /public 的路径引用。
   icon: '/icons/128.png',
 
-  // 网站名称，与图标一同显示。
-  title: "lyc8503's OneDrive",
+  // 网站名称，与图标一同显示（默认使用中文占位值，部署时请改成你的站点名称）。
+  title: '我的 OneDrive',
 
   // 要通过 onedrive-cf-index-ng 公开分享的文件夹。如果想分享根文件夹，请使用 '/'。
   baseDirectory: process.env.BASE_DIRECTORY || '/',
@@ -35,7 +35,7 @@ module.exports = {
   // [可选] 网站的页脚组件。你可以在这里编写 HTML，但需要转义双引号
   // —— 即把 " 写成 \"。你可以在这里填写任意内容；如果喜欢徽章，可以用 https://shields.io 生成。
   footer:
-    'Powered by <a href="https://github.com/lyc8503/onedrive-cf-index-ng" target="_blank" rel="noopener noreferrer">onedrive-cf-index-ng</a>. Made with ❤ by lyc8503.',
+    '基于 <a href="https://github.com/lyc8503/onedrive-cf-index-ng" target="_blank" rel="noopener noreferrer">onedrive-cf-index-ng</a> 构建，由 lyc8503 用 ❤ 制作。',
 
   // [可选] 在这里指定受密码保护的文件夹。该数组中的路径指向所有
   // 已放置 .password 文件的目录。详情请查阅文档。
@@ -63,8 +63,8 @@ module.exports = {
   // 注意：这会绕过针对特定文件类型的密码保护
   opds: {
     enabled: false,
-    title: "lyc8503's OneDrive",
-    description: 'OPDS catalog powered by onedrive-cf-index-ng.',
+    title: '我的 OneDrive',
+    description: '由 onedrive-cf-index-ng 驱动的 OPDS 目录。',
     fileExtensions: ['.epub', '.pdf', '.mobi', '.azw3', '.azw', '.cbz', '.cbr'],
   },
 }
