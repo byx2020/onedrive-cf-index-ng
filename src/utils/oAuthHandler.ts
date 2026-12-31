@@ -75,12 +75,13 @@ export async function requestTokenWithAuthCode(
       return { expiryTime: expires_in, accessToken: access_token, refreshToken: refresh_token }
     })
     .catch(err => {
-      // Network or runtime errors may not include an HTTP response; surface the real cause
-      if (!err?.response?.data) {
-        const cause = err?.cause?.message ? `${err.message} (${err.cause.message})` : String(err?.message || err)
+      // redaxios rejects with the response object itself; axios wraps it in err.response
+      const data = err?.response?.data ?? err?.data
+      if (!data || typeof data !== 'object') {
+        const cause = typeof data === 'string' && data ? data.slice(0, 300) : err?.message || String(err)
         return { error: 'token_request_failed', errorDescription: cause, errorUri: '' }
       }
-      const { error, error_description, error_uri } = err.response.data
+      const { error, error_description, error_uri } = data
       return { error, errorDescription: error_description, errorUri: error_uri }
     })
 }
