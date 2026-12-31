@@ -9,6 +9,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import { LoadingIcon } from '../../components/Loading'
 import { extractAuthCodeFromRedirected, generateAuthorisationUrl } from '../../utils/oAuthHandler'
+import { t } from '../../i18n'
 
 export default function OAuthStep2() {
   const router = useRouter()
@@ -22,7 +23,7 @@ export default function OAuthStep2() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-gray-900">
       <Head>
-        <title>{`OAuth Step 2 - ${siteConfig.title}`}</title>
+        <title>{`${t('oauth.step2Title')} - ${siteConfig.title}`}</title>
       </Head>
 
       <main className="flex w-full flex-1 flex-col bg-gray-50 dark:bg-gray-800">
@@ -35,17 +36,16 @@ export default function OAuthStep2() {
                 src="/images/fabulous-come-back-later.png"
                 width={912}
                 height={912}
-                alt="fabulous come back later"
+                alt={t('oauth.comeBackLaterAlt')}
                 priority
               />
             </div>
-            <h3 className="mb-4 text-center text-xl font-medium">{'Welcome to your new onedrive-cf-index-ng 🎉'}</h3>
+            <h3 className="mb-4 text-center text-xl font-medium">{t('oauth.welcome')}</h3>
 
-            <h3 className="mb-2 mt-4 text-lg font-medium">{'Step 2/3: Get authorisation code'}</h3>
+            <h3 className="mb-2 mt-4 text-lg font-medium">{t('oauth.step2Heading')}</h3>
 
             <p className="py-1 text-sm font-medium text-red-400">
-              <FontAwesomeIcon icon="exclamation-circle" className="mr-1" /> If you are not the owner of this website,
-              stop now, as continuing with this process may expose your personal files in OneDrive.
+              <FontAwesomeIcon icon="exclamation-circle" className="mr-1" /> {t('oauth.ownerWarning')}
             </p>
 
             <div
@@ -63,16 +63,20 @@ export default function OAuthStep2() {
             </div>
 
             <p className="py-1">
-              The OAuth link for getting the authorisation code has been created. Click on the link above to get the{' '}
-              <b className="underline decoration-yellow-400 decoration-wavy">authorisation code</b>. Your browser will
-              {/* eslint-disable-next-line react/no-unescaped-entities */}
-              open a new tab to Microsoft's account login page. After logging in and authenticating with your Microsoft
-              account, you will be redirected to a blank page on localhost. Paste{' '}
-              <b className="underline decoration-teal-500 decoration-wavy">the entire redirected URL</b> down below.
+              {t('oauth.linkCreatedPrefix')}{' '}
+              <b className="underline decoration-yellow-400 decoration-wavy">{t('oauth.authCodeBold')}</b>
+              {t('oauth.linkCreatedSuffix')}{' '}
+              <b className="underline decoration-teal-500 decoration-wavy">{t('oauth.redirectedUrlBold')}</b>
+              {t('oauth.pasteSuffix')}
             </p>
 
             <div className="mx-auto my-4 w-2/3 overflow-hidden rounded">
-              <Image src="/images/step-2-screenshot.png" width={1466} height={607} alt="step 2 screenshot" />
+              <Image
+                src="/images/step-2-screenshot.png"
+                width={1466}
+                height={607}
+                alt={t('oauth.step2ScreenshotAlt')}
+              />
             </div>
 
             <input
@@ -91,16 +95,12 @@ export default function OAuthStep2() {
               }}
             />
 
-            <p className="py-1">{'The authorisation code extracted is:'}</p>
+            <p className="py-1">{t('oauth.extractedCode')}</p>
             <p className="my-2 overflow-hidden truncate rounded border border-gray-400/20 bg-gray-50 p-2 font-mono text-sm opacity-80 dark:bg-gray-800">
-              {authCode ?? <span className="animate-pulse">{'Waiting for code...'}</span>}
+              {authCode ?? <span className="animate-pulse">{t('oauth.waitingForCode')}</span>}
             </p>
 
-            <p>
-              {authCode
-                ? '✅ You can now proceed onto the next step: requesting your access token and refresh token.'
-                : '❌ No valid code extracted.'}
-            </p>
+            <p>{authCode ? t('oauth.codeValid') : t('oauth.codeInvalid')}</p>
 
             <div className="mb-2 mt-6 text-right">
               <button
@@ -113,11 +113,12 @@ export default function OAuthStep2() {
               >
                 {buttonLoading ? (
                   <>
-                    <span>{'Requesting tokens'}</span> <LoadingIcon className="ml-1 inline h-4 w-4 animate-spin" />
+                    <span>{t('oauth.requestingTokens')}</span>{' '}
+                    <LoadingIcon className="ml-1 inline h-4 w-4 animate-spin" />
                   </>
                 ) : (
                   <>
-                    <span>{'Get tokens'}</span> <FontAwesomeIcon icon="arrow-right" />
+                    <span>{t('oauth.getTokens')}</span> <FontAwesomeIcon icon="arrow-right" />
                   </>
                 )}
               </button>

@@ -11,6 +11,7 @@ import FourOhFour from '../FourOhFour'
 import Loading from '../Loading'
 import DownloadButtonGroup from '../DownloadBtnGtoup'
 import { DownloadBtnContainer, PreviewContainer } from './Containers'
+import { t } from '../../i18n'
 
 const CodePreview: FC<{ file: any }> = ({ file }) => {
   const { asPath } = useRouter()
@@ -29,7 +30,7 @@ const CodePreview: FC<{ file: any }> = ({ file }) => {
     return (
       <>
         <PreviewContainer>
-          <Loading loadingText={'Loading file content...'} />
+          <Loading loadingText={t('preview.loadingFile')} />
         </PreviewContainer>
         <DownloadBtnContainer>
           <DownloadButtonGroup />

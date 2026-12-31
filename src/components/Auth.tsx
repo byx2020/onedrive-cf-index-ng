@@ -6,6 +6,7 @@ import { FC, useState } from 'react'
 
 import { matchProtectedRoute } from '../utils/protectedRouteHandler'
 import useLocalStorage from '../utils/useLocalStorage'
+import { t } from '../i18n'
 
 const Auth: FC<{ redirect: string }> = ({ redirect }) => {
   const authTokenPath = matchProtectedRoute(redirect)
@@ -17,14 +18,17 @@ const Auth: FC<{ redirect: string }> = ({ redirect }) => {
   return (
     <div className="mx-auto flex max-w-sm flex-col space-y-4 md:my-10">
       <div className="mx-auto w-3/4 md:w-5/6">
-        <Image src={'/images/fabulous-wapmire-weekdays.png'} alt="authenticate" width={912} height={912} priority />
+        <Image
+          src={'/images/fabulous-wapmire-weekdays.png'}
+          alt={t('auth.imageAlt')}
+          width={912}
+          height={912}
+          priority
+        />
       </div>
-      <div className="text-lg font-bold text-gray-900 dark:text-gray-100">{'Enter Password'}</div>
+      <div className="text-lg font-bold text-gray-900 dark:text-gray-100">{t('auth.enterPassword')}</div>
 
-      <p className="text-sm font-medium text-gray-500">
-        {'This route (the folder itself and the files inside) is password protected. ' +
-          'If you know the password, please enter it below.'}
-      </p>
+      <p className="text-sm font-medium text-gray-500">{t('auth.protectedNotice')}</p>
 
       <div className="flex items-center space-x-2">
         <input

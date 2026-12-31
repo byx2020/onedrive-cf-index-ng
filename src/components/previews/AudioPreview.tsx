@@ -10,6 +10,7 @@ import { DownloadBtnContainer, PreviewContainer } from './Containers'
 import { LoadingIcon } from '../Loading'
 import { formatModifiedDateTime } from '../../utils/fileDetails'
 import { getStoredToken } from '../../utils/protectedRouteHandler'
+import { t } from '../../i18n'
 
 enum PlayerState {
   Loading,
@@ -88,7 +89,7 @@ const AudioPreview: FC<{ file: OdFileObject }> = ({ file }) => {
             <div>
               <div className="mb-2 font-medium">{file.name}</div>
               <div className="mb-4 text-sm text-gray-500">
-                {'Last modified:' + ' ' + formatModifiedDateTime(file.lastModifiedDateTime)}
+                {t('preview.lastModifiedInline', { date: formatModifiedDateTime(file.lastModifiedDateTime) })}
               </div>
             </div>
 

@@ -3,6 +3,7 @@ import axios from 'redaxios'
 import { getAccessToken } from '.'
 import apiConfig from '../../../config/api.config'
 import { NextRequest, NextResponse } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
@@ -19,7 +20,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
     const idPattern = /^[a-zA-Z0-9]+$/
     if (!idPattern.test(id)) {
       // ID contains characters other than letters and numbers
-      return new Response(JSON.stringify({ error: 'Invalid driveItem ID.' }), { status: 400 })
+      return new Response(JSON.stringify({ error: t('api.invalidDriveItemId') }), { status: 400 })
     }
 
     const itemApi = `${apiConfig.driveApi}/items/${id}`
@@ -36,9 +37,9 @@ export default async function handler(req: NextRequest): Promise<Response> {
         },
       })
     } catch (error: any) {
-      return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), { status: error?.response?.status ?? 500 })
+      return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), { status: error?.response?.status ?? 500 })
     }
   } else {
-    return new Response(JSON.stringify({ error: 'Invalid driveItem ID.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidDriveItemId') }), { status: 400 })
   }
 }

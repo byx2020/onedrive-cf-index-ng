@@ -10,6 +10,7 @@ import Footer from '../../components/Footer'
 
 import { getAuthPersonInfo, requestTokenWithAuthCode, sendTokenToServer } from '../../utils/oAuthHandler'
 import { LoadingIcon } from '../../components/Loading'
+import { t } from '../../i18n'
 
 export const runtime = 'experimental-edge'
 
@@ -29,7 +30,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
 
   const [buttonContent, setButtonContent] = useState(
     <div>
-      <span>{'Store tokens'}</span> <FontAwesomeIcon icon="key" />
+      <span>{t('oauth.storeTokens')}</span> <FontAwesomeIcon icon="key" />
     </div>
   )
   const [buttonError, setButtonError] = useState(false)
@@ -38,7 +39,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
     setButtonError(false)
     setButtonContent(
       <div>
-        <span>{'Storing tokens'}</span> <LoadingIcon className="ml-1 inline h-4 w-4 animate-spin" />
+        <span>{t('oauth.storingTokens')}</span> <LoadingIcon className="ml-1 inline h-4 w-4 animate-spin" />
       </div>
     )
 
@@ -47,7 +48,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
         setButtonError(false)
         setButtonContent(
           <div>
-            <span>{'Stored! Going home...'}</span> <FontAwesomeIcon icon="check" />
+            <span>{t('oauth.storedGoingHome')}</span> <FontAwesomeIcon icon="check" />
           </div>
         )
         setTimeout(() => {
@@ -58,7 +59,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
         setButtonError(true)
         setButtonContent(
           <div>
-            <span>{'Error storing the token'}</span> <FontAwesomeIcon icon="exclamation-circle" />
+            <span>{t('oauth.storeError')}</span> <FontAwesomeIcon icon="exclamation-circle" />
           </div>
         )
       })
@@ -67,7 +68,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-white dark:bg-gray-900">
       <Head>
-        <title>{`OAuth Step 3 - ${siteConfig.title}`}</title>
+        <title>{`${t('oauth.step3Title')} - ${siteConfig.title}`}</title>
       </Head>
 
       <main className="flex w-full flex-1 flex-col bg-gray-50 dark:bg-gray-800">
@@ -80,35 +81,34 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
                 src="/images/fabulous-celebration.png"
                 width={912}
                 height={912}
-                alt="fabulous celebration"
+                alt={t('oauth.celebrationAlt')}
                 priority
               />
             </div>
-            <h3 className="mb-4 text-center text-xl font-medium">{'Welcome to your new onedrive-cf-index-ng 🎉'}</h3>
+            <h3 className="mb-4 text-center text-xl font-medium">{t('oauth.welcome')}</h3>
 
-            <h3 className="mb-2 mt-4 text-lg font-medium">{'Step 3/3: Get access and refresh tokens'}</h3>
+            <h3 className="mb-2 mt-4 text-lg font-medium">{t('oauth.step3Heading')}</h3>
             {error ? (
               <div>
                 <p className="py-1 font-medium text-red-500">
                   <FontAwesomeIcon icon="exclamation-circle" className="mr-2" />
-                  <span>{`Whoops, looks like we got a problem: ${error}.`}</span>
+                  <span>{t('oauth.errorPrefix', { error })}</span>
                 </p>
                 <p className="my-2 whitespace-pre-line rounded border border-gray-400/20 bg-gray-50 p-2 font-mono text-sm opacity-80 dark:bg-gray-800">
                   {description}
                 </p>
                 {errorUri && (
                   <p>
-                    Check out{' '}
+                    {t('oauth.errorOfficialPrefix')}{' '}
                     <a
                       href={errorUri}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-blue-600 hover:underline dark:text-blue-500"
                     >
-                      {/* eslint-disable-next-line react/no-unescaped-entities */}
-                      Microsoft's official explanation
-                    </a>{' '}
-                    on the error message.
+                      {t('oauth.errorOfficialLink')}
+                    </a>
+                    {t('oauth.errorOfficialSuffix')}
                   </p>
                 )}
                 <div className="mb-2 mt-6 text-right">
@@ -118,19 +118,19 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
                       router.push('/onedrive-oauth/step-1')
                     }}
                   >
-                    <FontAwesomeIcon icon="arrow-left" /> <span>{'Restart'}</span>
+                    <FontAwesomeIcon icon="arrow-left" /> <span>{t('oauth.restart')}</span>
                   </button>
                 </div>
               </div>
             ) : (
               <div>
-                <p className="py-1 font-medium">{'Success! The API returned what we needed.'}</p>
+                <p className="py-1 font-medium">{t('oauth.success')}</p>
                 <ol className="py-1">
                   {accessToken && (
                     <li>
                       <FontAwesomeIcon icon={['far', 'check-circle']} className="text-green-500" />{' '}
                       <span>
-                        {'Acquired access_token: '}
+                        {t('oauth.acquiredAccessToken')}
                         <code className="font-mono text-sm opacity-80">{`${accessToken.substring(0, 60)}...`}</code>
                       </span>
                     </li>
@@ -139,7 +139,7 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
                     <li>
                       <FontAwesomeIcon icon={['far', 'check-circle']} className="text-green-500" />{' '}
                       <span>
-                        {'Acquired refresh_token: '}
+                        {t('oauth.acquiredRefreshToken')}
                         <code className="font-mono text-sm opacity-80">{`${refreshToken.substring(0, 60)}...`}</code>
                       </span>
                     </li>
@@ -147,16 +147,13 @@ export default function OAuthStep3({ accessToken, expiryTime, refreshToken, erro
                 </ol>
 
                 <p className="py-1 text-sm font-medium text-teal-500">
-                  <FontAwesomeIcon icon="exclamation-circle" className="mr-1" />{' '}
-                  {'These tokens may take a few seconds to populate after you click the button below. ' +
-                    'If you go back home and still see the welcome page telling you to re-authenticate, ' +
-                    'revisit home and do a hard refresh.'}
+                  <FontAwesomeIcon icon="exclamation-circle" className="mr-1" /> {t('oauth.tokenDelayNote')}
                 </p>
                 <p className="py-1">
-                  {'Final step, click the button below to store these tokens persistently before they expire ' +
-                    `after ${Math.floor(expiryTimeLeft / 60)} minutes ${expiryTimeLeft - Math.floor(expiryTimeLeft / 60) * 60
-                    } seconds. ` +
-                    "Don't worry, after storing them, onedrive-cf-index-ng will take care of token refreshes and updates after your site goes live."}
+                  {t('oauth.finalStep', {
+                    minutes: Math.floor(expiryTimeLeft / 60),
+                    seconds: expiryTimeLeft - Math.floor(expiryTimeLeft / 60) * 60,
+                  })}
                 </p>
 
                 <div className="mb-2 mt-6 text-right">
@@ -190,8 +187,8 @@ export async function getServerSideProps({ query }) {
   if (!authCode) {
     return {
       props: {
-        error: 'No auth code present',
-        description: 'Where is the auth code? Did you follow step 2 you silly donut?',
+        error: t('oauth.noAuthCodeError'),
+        description: t('oauth.noAuthCodeDesc'),
       },
     }
   }
@@ -216,16 +213,16 @@ export async function getServerSideProps({ query }) {
   if (status !== 200) {
     return {
       props: {
-        error: "Non-200 response from Microsoft Graph API",
-        description: JSON.stringify(data)
+        error: t('oauth.graphNon200'),
+        description: JSON.stringify(data),
       },
     }
   }
   if (data.userPrincipalName !== siteConfig.userPrincipalName) {
     return {
       props: {
-        error: "Do not pretend to be the owner!",
-        description: "Authenticated user: " + data.userPrincipalName + "\n" + "UserPrincipalName in your config should match the authenticated user here!"
+        error: t('oauth.ownerMismatchError'),
+        description: t('oauth.ownerMismatchDesc', { user: data.userPrincipalName }),
       },
     }
   }

@@ -5,6 +5,7 @@ import Loading from '../Loading'
 import DownloadButtonGroup from '../DownloadBtnGtoup'
 import useFileContent from '../../utils/fetchOnMount'
 import { DownloadBtnContainer, PreviewContainer } from './Containers'
+import { t } from '../../i18n'
 
 const TextPreview = ({ file }) => {
   const { asPath } = useRouter()
@@ -22,7 +23,7 @@ const TextPreview = ({ file }) => {
     return (
       <>
         <PreviewContainer>
-          <Loading loadingText={'Loading file content...'} />
+          <Loading loadingText={t('preview.loadingFile')} />
         </PreviewContainer>
         <DownloadBtnContainer>
           <DownloadButtonGroup />
@@ -35,7 +36,7 @@ const TextPreview = ({ file }) => {
     return (
       <>
         <PreviewContainer>
-          <FourOhFour errorMsg={'File is empty.'} />
+          <FourOhFour errorMsg={t('preview.fileEmpty')} />
         </PreviewContainer>
         <DownloadBtnContainer>
           <DownloadButtonGroup />

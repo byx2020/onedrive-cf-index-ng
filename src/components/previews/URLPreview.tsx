@@ -5,6 +5,7 @@ import Loading from '../Loading'
 import { DownloadButton } from '../DownloadBtnGtoup'
 import useFileContent from '../../utils/fetchOnMount'
 import { DownloadBtnContainer, PreviewContainer } from './Containers'
+import { t } from '../../i18n'
 
 const parseDotUrl = (content: string): string | undefined => {
   return content
@@ -28,7 +29,7 @@ const TextPreview = ({ file }) => {
   if (validating) {
     return (
       <PreviewContainer>
-        <Loading loadingText={'Loading file content...'} />
+        <Loading loadingText={t('preview.loadingFile')} />
       </PreviewContainer>
     )
   }
@@ -36,10 +37,12 @@ const TextPreview = ({ file }) => {
   if (!content) {
     return (
       <PreviewContainer>
-        <FourOhFour errorMsg={'File is empty.'} />
+        <FourOhFour errorMsg={t('preview.fileEmpty')} />
       </PreviewContainer>
     )
   }
+
+  const targetUrl = parseDotUrl(content) ?? ''
 
   return (
     <div>
@@ -49,11 +52,11 @@ const TextPreview = ({ file }) => {
       <DownloadBtnContainer>
         <div className="flex justify-center">
           <DownloadButton
-            onClickCallback={() => window.open(parseDotUrl(content) ?? '')}
+            onClickCallback={() => window.open(targetUrl)}
             btnColor="blue"
-            btnText={'Open URL'}
+            btnText={t('preview.openUrl')}
             btnIcon="external-link-alt"
-            btnTitle={`Open URL ${parseDotUrl(content) ? ` ${parseDotUrl(content)}` : ''}`}
+            btnTitle={targetUrl ? t('preview.openUrlWithTarget', { url: targetUrl }) : t('preview.openUrl')}
           />
         </div>
       </DownloadBtnContainer>

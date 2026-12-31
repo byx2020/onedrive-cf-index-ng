@@ -4,24 +4,25 @@ import axios from 'redaxios'
 import { driveApi, cacheControlHeader } from '../../../config/api.config'
 import { encodePath, getAccessToken, checkAuthRoute } from '.'
 import { NextRequest } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
 export default async function handler(req: NextRequest): Promise<Response> {
   const accessToken = await getAccessToken()
   if (!accessToken) {
-    return new Response(JSON.stringify({ error: 'No access token.' }), { status: 403 })
+    return new Response(JSON.stringify({ error: t('api.noAccessToken') }), { status: 403 })
   }
 
   const { path = '/', odpt = '', proxy = false } = Object.fromEntries(req.nextUrl.searchParams)
 
   // Sometimes the path parameter is defaulted to '[...path]' which we need to handle
   if (path === '[...path]') {
-    return new Response(JSON.stringify({ error: 'No path specified.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.noPath') }), { status: 400 })
   }
   // If the path is not a valid path, return 400
   if (typeof path !== 'string') {
-    return new Response(JSON.stringify({ error: 'Path query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidPath') }), { status: 400 })
   }
   const cleanPath = pathPosix.resolve('/', pathPosix.normalize(path))
 
@@ -74,10 +75,10 @@ export default async function handler(req: NextRequest): Promise<Response> {
         return new Response(null, { status: 302, headers: headers})
       }
     } else {
-      return new Response(JSON.stringify({ error: 'No download url found.' }), { status: 404, headers: headers })
+      return new Response(JSON.stringify({ error: t('api.noDownloadUrl') }), { status: 404, headers: headers })
     }
   } catch (error: any) {
-    return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), {
+    return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), {
       status: error?.response?.status ?? 500,
       headers: headers
     })

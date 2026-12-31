@@ -1,12 +1,13 @@
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 import siteConfig from '../../config/site.config'
+import { t } from '../i18n'
 
 class MyDocument extends Document {
   render() {
     return (
-      <Html>
+      <Html lang="zh-CN">
         <Head>
-          <meta name="description" content="OneDrive Vercel Index" />
+          <meta name="description" content={t('meta.description')} />
           <link rel="icon" href="/favicon.ico" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

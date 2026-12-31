@@ -9,6 +9,7 @@ import { getBaseUrl } from '../utils/getBaseUrl'
 import { formatModifiedDateTime } from '../utils/fileDetails'
 import { Checkbox, ChildIcon, ChildName, Downloading } from './FileListing'
 import { getStoredToken } from '../utils/protectedRouteHandler'
+import { t } from '../i18n'
 
 const GridItem = ({ c, path }: { c: OdFolderChildren; path: string }) => {
   // We use the generated medium thumbnail for rendering preview images (excluding folders)
@@ -76,30 +77,30 @@ const FolderGridLayout = ({
   return (
     <div className="rounded bg-white shadow-sm dark:bg-gray-900 dark:text-gray-100">
       <div className="flex items-center border-b border-gray-900/10 px-3 text-xs font-bold uppercase tracking-widest text-gray-600 dark:border-gray-500/30 dark:text-gray-400">
-        <div className="flex-1">{`${folderChildren.length} item(s)`}</div>
+        <div className="flex-1">{t('fileList.itemCount', { count: folderChildren.length })}</div>
         <div className="flex p-1.5 text-gray-700 dark:text-gray-400">
           <Checkbox
             checked={totalSelected}
             onChange={toggleTotalSelected}
             indeterminate={true}
-            title={'Select all files'}
+            title={t('fileList.selectAllFiles')}
           />
           <button
-            title={'Copy selected files permalink'}
+            title={t('fileList.copySelectedPermalink')}
             className="cursor-pointer rounded p-1.5 hover:bg-gray-300 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-white dark:hover:bg-gray-600 disabled:dark:text-gray-600 disabled:hover:dark:bg-gray-900"
             disabled={totalSelected === 0}
             onClick={() => {
               clipboard.copy(handleSelectedPermalink(getBaseUrl()))
-              toast.success('Copied selected files permalink.')
+              toast.success(t('fileList.copiedSelectedPermalink'))
             }}
           >
             <FontAwesomeIcon icon={['far', 'copy']} size="lg" />
           </button>
           {totalGenerating ? (
-            <Downloading title={'Downloading selected files, refresh page to cancel'} style="p-1.5" />
+            <Downloading title={t('fileList.downloadingSelectedHint')} style="p-1.5" />
           ) : (
             <button
-              title={'Download selected files'}
+              title={t('fileList.downloadSelected')}
               className="cursor-pointer rounded p-1.5 hover:bg-gray-300 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-white dark:hover:bg-gray-600 disabled:dark:text-gray-600 disabled:hover:dark:bg-gray-900"
               disabled={totalSelected === 0}
               onClick={handleSelectedDownload}
@@ -120,20 +121,20 @@ const FolderGridLayout = ({
               {c.folder ? (
                 <div>
                   <span
-                    title={'Copy folder permalink'}
+                    title={t('fileList.copyFolderPermalink')}
                     className="cursor-pointer rounded px-1.5 py-1 hover:bg-gray-300 dark:hover:bg-gray-600"
                     onClick={() => {
                       clipboard.copy(`${getBaseUrl()}${getItemPath(c.name)}`)
-                      toast('Copied folder permalink.', { icon: '👌' })
+                      toast(t('fileList.copiedFolderPermalink'), { icon: '👌' })
                     }}
                   >
                     <FontAwesomeIcon icon={['far', 'copy']} />
                   </span>
                   {folderGenerating[c.id] ? (
-                    <Downloading title={'Downloading folder, refresh page to cancel'} style="px-1.5 py-1" />
+                    <Downloading title={t('fileList.downloadingFolderHint')} style="px-1.5 py-1" />
                   ) : (
                     <span
-                      title={'Download folder'}
+                      title={t('fileList.downloadFolder')}
                       className="cursor-pointer rounded px-1.5 py-1 hover:bg-gray-300 dark:hover:bg-gray-600"
                       onClick={handleFolderDownload(getItemPath(c.name), c.id, c.name)}
                     >
@@ -144,7 +145,7 @@ const FolderGridLayout = ({
               ) : (
                 <div>
                   <span
-                    title={'Copy raw file permalink'}
+                    title={t('fileList.copyRawFilePermalink')}
                     className="cursor-pointer rounded px-1.5 py-1 hover:bg-gray-300 dark:hover:bg-gray-600"
                     onClick={() => {
                       clipboard.copy(
@@ -152,13 +153,13 @@ const FolderGridLayout = ({
                           hashedToken ? `&odpt=${hashedToken}` : ''
                         }`
                       )
-                      toast.success('Copied raw file permalink.')
+                      toast.success(t('fileList.copiedRawFilePermalink'))
                     }}
                   >
                     <FontAwesomeIcon icon={['far', 'copy']} />
                   </span>
                   <a
-                    title={'Download file'}
+                    title={t('fileList.downloadFile')}
                     className="cursor-pointer rounded px-1.5 py-1 hover:bg-gray-300 dark:hover:bg-gray-600"
                     href={`${getBaseUrl()}/api/raw?path=${getItemPath(c.name)}${
                       hashedToken ? `&odpt=${hashedToken}` : ''
@@ -179,7 +180,7 @@ const FolderGridLayout = ({
                 <Checkbox
                   checked={selected[c.id] ? 2 : 0}
                   onChange={() => toggleItemSelected(c.id)}
-                  title={'Select file'}
+                  title={t('fileList.selectFile')}
                 />
               )}
             </div>

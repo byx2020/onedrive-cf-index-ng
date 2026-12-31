@@ -5,6 +5,7 @@ import { encodePath, getAccessToken } from '.'
 import apiConfig from '../../../config/api.config'
 import siteConfig from '../../../config/site.config'
 import { NextRequest, NextResponse } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
@@ -58,7 +59,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
         },
       })
     } catch (error: any) {
-      return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), {
+      return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), {
         status: error?.response?.status ?? 500,
       })
     }

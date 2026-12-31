@@ -18,13 +18,14 @@ import { DownloadBtnContainer, PreviewContainer } from './Containers'
 import FourOhFour from '../FourOhFour'
 import Loading from '../Loading'
 import CustomEmbedLinkMenu from '../CustomEmbedLinkMenu'
+import { t } from '../../i18n'
 
 import 'plyr-react/plyr.css'
 
 // Dynamic import to avoid ESM issues in Cloudflare
 const Plyr = dynamic(() => import('plyr-react').then(mod => mod.Plyr), {
   ssr: false,
-  loading: () => <Loading loadingText="Loading video player..." />
+  loading: () => <Loading loadingText={t('preview.loadingVideoPlayer')} />
 })
 
 const VideoPlayer: FC<{
@@ -114,7 +115,7 @@ const VideoPreview: FC<{ file: OdFileObject }> = ({ file }) => {
         {error ? (
           <FourOhFour errorMsg={error.message} />
         ) : loading && isFlv ? (
-          <Loading loadingText={'Loading FLV extension...'} />
+          <Loading loadingText={t('preview.loadingFlv')} />
         ) : (
           <VideoPlayer
             videoName={file.name}
@@ -134,22 +135,22 @@ const VideoPreview: FC<{ file: OdFileObject }> = ({ file }) => {
           <DownloadButton
             onClickCallback={() => window.open(videoUrl)}
             btnColor="blue"
-            btnText={'Download'}
+            btnText={t('download.download')}
             btnIcon="file-download"
           />
           <DownloadButton
             onClickCallback={() => {
               clipboard.copy(`${getBaseUrl()}/api/raw?path=${asPath}${hashedToken ? `&odpt=${hashedToken}` : ''}`)
-              toast.success('Copied direct link to clipboard.')
+              toast.success(t('download.copiedDirectLink'))
             }}
             btnColor="pink"
-            btnText={'Copy direct link'}
+            btnText={t('download.copyDirectLink')}
             btnIcon="copy"
           />
           <DownloadButton
             onClickCallback={() => setMenuOpen(true)}
             btnColor="teal"
-            btnText={'Customise link'}
+            btnText={t('download.customiseLink')}
             btnIcon="pen"
           />
 

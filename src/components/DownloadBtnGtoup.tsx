@@ -10,6 +10,7 @@ import { useRouter } from 'next/router'
 import { getBaseUrl } from '../utils/getBaseUrl'
 import { getStoredToken } from '../utils/protectedRouteHandler'
 import CustomEmbedLinkMenu from './CustomEmbedLinkMenu'
+import { t } from '../i18n'
 
 const btnStyleMap = (btnColor?: string) => {
   const colorMap = {
@@ -75,24 +76,24 @@ const DownloadButtonGroup = () => {
         <DownloadButton
           onClickCallback={() => window.open(`/api/raw?path=${asPath}${hashedToken ? `&odpt=${hashedToken}` : ''}`)}
           btnColor="blue"
-          btnText={'Download'}
+          btnText={t('download.download')}
           btnIcon="file-download"
-          btnTitle={'Download the file directly through OneDrive'}
+          btnTitle={t('download.downloadFileTitle')}
         />
         <DownloadButton
           onClickCallback={() => {
             clipboard.copy(`${getBaseUrl()}/api/raw?path=${asPath}${hashedToken ? `&odpt=${hashedToken}` : ''}`)
-            toast.success('Copied direct link to clipboard.')
+            toast.success(t('download.copiedDirectLink'))
           }}
           btnColor="pink"
-          btnText={'Copy direct link'}
+          btnText={t('download.copyDirectLink')}
           btnIcon="copy"
-          btnTitle={'Copy the permalink to the file to the clipboard'}
+          btnTitle={t('download.copyDirectLinkTitle')}
         />
         <DownloadButton
           onClickCallback={() => setMenuOpen(true)}
           btnColor="teal"
-          btnText={'Customise link'}
+          btnText={t('download.customiseLink')}
           btnIcon="pen"
         />
       </div>

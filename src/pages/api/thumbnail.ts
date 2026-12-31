@@ -6,6 +6,7 @@ import axios from 'redaxios'
 import { checkAuthRoute, encodePath, getAccessToken } from '.'
 import apiConfig from '../../../config/api.config'
 import { NextRequest } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
@@ -13,7 +14,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
   const accessToken = await getAccessToken()
 
   if (!accessToken) {
-    return new Response(JSON.stringify({ error: 'No access token.' }), { status: 403 })
+    return new Response(JSON.stringify({ error: t('api.noAccessToken') }), { status: 403 })
   }
 
   // Get item thumbnails by its path since we will later check if it is protected
@@ -24,15 +25,15 @@ export default async function handler(req: NextRequest): Promise<Response> {
 
   // Check whether the size is valid - must be one of 'large', 'medium', or 'small'
   if (size !== 'large' && size !== 'medium' && size !== 'small') {
-    return new Response(JSON.stringify({ error: 'Invalid size.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidSize') }), { status: 400 })
   }
   // Sometimes the path parameter is defaulted to '[...path]' which we need to handle
   if (path === '[...path]') {
-    return new Response(JSON.stringify({ error: 'No path specified.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.noPath') }), { status: 400 })
   }
   // If the path is not a valid path, return 400
   if (typeof path !== 'string') {
-    return new Response(JSON.stringify({ error: 'Path query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidPath') }), { status: 400 })
   }
   const cleanPath = pathPosix.resolve('/', pathPosix.normalize(path))
 
@@ -60,10 +61,10 @@ export default async function handler(req: NextRequest): Promise<Response> {
     if (thumbnailUrl) {
       return Response.redirect(thumbnailUrl)
     } else {
-      return new Response(JSON.stringify({ error: "The item doesn't have a valid thumbnail." }), { status: 400 })
+      return new Response(JSON.stringify({ error: t('api.invalidThumbnail') }), { status: 400 })
     }
   } catch (error: any) {
-    return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), {
+    return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), {
       status: error?.response?.status,
     })
   }

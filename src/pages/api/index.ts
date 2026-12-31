@@ -8,6 +8,7 @@ import { getAuthPersonInfo, revealObfuscatedToken } from '../../utils/oAuthHandl
 import { compareHashedToken } from '../../utils/protectedRouteHandler'
 import { getOdAuthTokens, storeOdAuthTokens } from '../../utils/odAuthTokenStore'
 import { NextRequest, NextResponse } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
@@ -143,18 +144,18 @@ export async function checkAuthRoute(
         dotPassword: odProtectedToken.data.toString(),
       })
     ) {
-      return { code: 401, message: 'Password required.' }
+      return { code: 401, message: t('api.passwordRequired') }
     }
   } catch (error: any) {
     // Password file not found, fallback to 404
     if (error?.response?.status === 404) {
-      return { code: 404, message: "You didn't set a password." }
+      return { code: 404, message: t('api.passwordNotSet') }
     } else {
-      return { code: 500, message: 'Internal server error.' }
+      return { code: 500, message: t('api.internalError') }
     }
   }
 
-  return { code: 200, message: 'Authenticated.' }
+  return { code: 200, message: t('api.authenticated') }
 }
 
 export default async function handler(req: NextRequest): Promise<Response> {
@@ -163,17 +164,17 @@ export default async function handler(req: NextRequest): Promise<Response> {
     const { accessToken, accessTokenExpiry, refreshToken } = await req.json()
 
     if (typeof accessToken !== 'string' || typeof refreshToken !== 'string') {
-      return new Response('Invalid request body', { status: 400 })
+      return new Response(t('api.invalidRequestBody'), { status: 400 })
     }
 
     // verify identity of the authenticated user with the Microsoft Graph API
     const { data, status } = await getAuthPersonInfo(accessToken)
     if (status !== 200) {
-      return new Response("Non-200 response from Microsoft Graph API", { status: 500 })
+      return new Response(t('api.graphNon200'), { status: 500 })
     }
 
     if (data.userPrincipalName !== siteConfig.userPrincipalName) {
-      return new Response("Do not pretend to be the owner!", { status: 403 })
+      return new Response(t('api.ownerOnly'), { status: 403 })
     }
 
     await storeOdAuthTokens({ accessToken, accessTokenExpiry, refreshToken })
@@ -187,25 +188,25 @@ export default async function handler(req: NextRequest): Promise<Response> {
 
   // Sometimes the path parameter is defaulted to '[...path]' which we need to handle
   if (path === '[...path]') {
-    return new Response(JSON.stringify({ error: 'No path specified.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.noPath') }), { status: 400 })
   }
   // If the path is not a valid path, return 400
   if (typeof path !== 'string') {
-    return new Response(JSON.stringify({ error: 'Path query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidPath') }), { status: 400 })
   }
   // Besides normalizing and making absolute, trailing slashes are trimmed
   const cleanPath = pathPosix.resolve('/', pathPosix.normalize(path)).replace(/\/$/, '')
 
   // Validate sort param
   if (typeof sort !== 'string') {
-    return new Response(JSON.stringify({ error: 'Sort query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidSort') }), { status: 400 })
   }
 
   const accessToken = await getAccessToken()
 
   // Return error 403 if access_token is empty
   if (!accessToken) {
-    return new Response(JSON.stringify({ error: 'No access token.' }), { status: 403 })
+    return new Response(JSON.stringify({ error: t('api.noAccessToken') }), { status: 403 })
   }
 
   // Handle protected routes authentication
@@ -278,7 +279,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
       }
     )
   } catch (error: any) {
-    return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), {
+    return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), {
       status: error?.response?.code ?? 500,
     })
   }

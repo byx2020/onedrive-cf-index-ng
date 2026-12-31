@@ -4,6 +4,7 @@ import JSZip from 'jszip'
 
 import { fetcher } from '../utils/fetchWithSWR'
 import { getStoredToken } from '../utils/protectedRouteHandler'
+import { t } from '../i18n'
 
 /**
  * A loading toast component with file download progress support
@@ -15,7 +16,7 @@ export function DownloadingToast({ router, progress }: { router: NextRouter; pro
   return (
     <div className="flex items-center space-x-2">
       <div className="w-56">
-        <span>{progress ? `Downloading ${progress}%` : 'Downloading selected files...'}</span>
+        <span>{progress ? t('download.downloadingProgress', { progress }) : t('download.downloadingSelected')}</span>
 
         <div className="relative mt-2">
           <div className="flex h-1 overflow-hidden rounded bg-gray-100">
@@ -27,7 +28,7 @@ export function DownloadingToast({ router, progress }: { router: NextRouter; pro
         className="rounded bg-red-500 p-2 text-white hover:bg-red-400 focus:outline-none focus:ring focus:ring-red-300"
         onClick={() => router.reload()}
       >
-        {'Cancel'}
+        {t('common.cancel')}
       </button>
     </div>
   )

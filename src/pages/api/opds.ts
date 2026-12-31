@@ -5,6 +5,7 @@ import apiConfig from '../../../config/api.config'
 import siteConfig from '../../../config/site.config'
 import { checkAuthRoute, encodePath, getAccessToken } from '.'
 import { NextRequest } from 'next/server'
+import { t } from '../../i18n'
 
 export const runtime = 'edge'
 
@@ -36,7 +37,7 @@ type DriveItem = {
 }
 
 const getOpdsConfig = (): OpdsConfig => {
-  const fallbackTitle = typeof siteConfig.title === 'string' ? siteConfig.title : 'OPDS Catalog'
+  const fallbackTitle = typeof siteConfig.title === 'string' ? siteConfig.title : t('opds.catalogFallback')
   const rawOpds = (siteConfig.opds ?? {}) as Partial<{
     enabled: boolean
     title: string
@@ -120,23 +121,23 @@ const buildWebUrl = (origin: string, rawPath: string) => {
 export default async function handler(req: NextRequest): Promise<Response> {
   const opdsConfig = getOpdsConfig()
   if (!opdsConfig.enabled) {
-    return new Response('OPDS is disabled.', { status: 404 })
+    return new Response(t('api.opdsDisabled'), { status: 404 })
   }
 
   const { path = '/', next = '', sort = '', odpt = '' } = Object.fromEntries(req.nextUrl.searchParams)
   if (path === '[...path]') {
-    return new Response(JSON.stringify({ error: 'No path specified.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.noPath') }), { status: 400 })
   }
   if (typeof path !== 'string') {
-    return new Response(JSON.stringify({ error: 'Path query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidPath') }), { status: 400 })
   }
   if (typeof sort !== 'string') {
-    return new Response(JSON.stringify({ error: 'Sort query invalid.' }), { status: 400 })
+    return new Response(JSON.stringify({ error: t('api.invalidSort') }), { status: 400 })
   }
 
   const accessToken = await getAccessToken()
   if (!accessToken) {
-    return new Response(JSON.stringify({ error: 'No access token.' }), { status: 403 })
+    return new Response(JSON.stringify({ error: t('api.noAccessToken') }), { status: 403 })
   }
 
   const cleanPath = normalizePathParam(path)
@@ -232,7 +233,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
             title: item.name,
             id: entryId,
             updated: entryUpdated,
-            summary: `Folder (${item.folder.childCount} items)`,
+            summary: t('opds.folderSummary', { count: item.folder.childCount }),
             links: [
               {
                 rel: 'subsection',
@@ -250,7 +251,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
           title: item.name,
           id: entryId,
           updated: entryUpdated,
-          summary: `File (${item.size} bytes)`,
+          summary: t('opds.fileSummary', { size: item.size }),
           links: [
             {
               rel: 'http://opds-spec.org/acquisition',
@@ -283,7 +284,7 @@ export default async function handler(req: NextRequest): Promise<Response> {
     return new Response(feed, { status: 200, headers: responseHeaders })
   } catch (error: any) {
     responseHeaders['Content-Type'] = 'application/json;charset=utf-8'
-    return new Response(JSON.stringify({ error: error?.response?.data ?? 'Internal server error.' }), {
+    return new Response(JSON.stringify({ error: error?.response?.data ?? t('api.internalError') }), {
       status: error?.response?.status ?? 500,
       headers: responseHeaders,
     })
