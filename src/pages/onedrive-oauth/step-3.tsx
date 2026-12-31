@@ -193,7 +193,17 @@ export async function getServerSideProps({ query }) {
     }
   }
 
-  const response = await requestTokenWithAuthCode(authCode)
+  let response
+  try {
+    response = await requestTokenWithAuthCode(authCode)
+  } catch (e: any) {
+    return {
+      props: {
+        error: t('oauth.tokenRequestFailed'),
+        description: [e?.message, e?.stack].filter(Boolean).join('\n') || String(e),
+      },
+    }
+  }
 
   // If error response, return invalid
   if ('error' in response) {

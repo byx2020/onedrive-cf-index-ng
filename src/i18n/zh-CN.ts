@@ -148,6 +148,7 @@ export const zhCN = {
   'oauth.storedGoingHome': '存储成功！正在返回首页……',
   'oauth.storeError': '存储令牌失败',
   'oauth.errorPrefix': '糟糕，似乎遇到了问题：{error}。',
+  'oauth.tokenRequestFailed': '请求访问令牌时出错',
   'oauth.errorOfficialPrefix': '请查看',
   'oauth.errorOfficialLink': 'Microsoft 官方说明',
   'oauth.errorOfficialSuffix': '，了解此错误信息的详情。',
