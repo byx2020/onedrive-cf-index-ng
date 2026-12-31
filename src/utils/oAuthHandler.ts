@@ -43,6 +43,34 @@ export function extractAuthCodeFromRedirected(url: string): string {
   return params.get('code') ?? ''
 }
 
+function describeRequestError(err: any): string {
+  if (err == null) return String(err)
+  if (typeof err === 'string') return err.slice(0, 300)
+  const parts: string[] = []
+  const add = (key: string, value: any) => {
+    if (value !== undefined && value !== null && value !== '') {
+      parts.push(`${key}=${String(value).slice(0, 200)}`)
+    }
+  }
+  add('name', err.name)
+  add('message', err.message)
+  add('status', err.status)
+  add('code', err.code)
+  add('cause', err.cause?.message ?? err.cause)
+  if (err.data !== undefined) {
+    add('dataType', typeof err.data)
+    if (typeof err.data === 'string') add('data', err.data.slice(0, 200))
+  }
+  if (parts.length === 0) {
+    try {
+      return JSON.stringify(err, Object.getOwnPropertyNames(err)).slice(0, 400)
+    } catch {
+      return String(err)
+    }
+  }
+  return parts.join(' | ')
+}
+
 // After a successful authorisation, the code returned from the Microsoft OAuth 2.0 authorization URL
 // will be used to request an access token. This function requests the access token with the authorisation code
 // and returns the access token and refresh token on success.
@@ -77,12 +105,11 @@ export async function requestTokenWithAuthCode(
     .catch(err => {
       // redaxios rejects with the response object itself; axios wraps it in err.response
       const data = err?.response?.data ?? err?.data
-      if (!data || typeof data !== 'object') {
-        const cause = typeof data === 'string' && data ? data.slice(0, 300) : err?.message || String(err)
-        return { error: 'token_request_failed', errorDescription: cause, errorUri: '' }
+      if (!data || typeof data !== 'object' || !('error' in data)) {
+        return { error: 'token_request_failed', errorDescription: describeRequestError(err), errorUri: '' }
       }
       const { error, error_description, error_uri } = data
-      return { error, errorDescription: error_description, errorUri: error_uri }
+      return { error, errorDescription: error_description ?? '', errorUri: error_uri ?? '' }
     })
 }
 
